@@ -1,7 +1,7 @@
 # Offline-face-detector
 
 [![tests](https://github.com/White-GH05T/face-detector/actions/workflows/test.yml/badge.svg)](https://github.com/White-GH05T/face-detector/actions/workflows/test.yml)
-[![npm](https://img.shields.io/npm/v/local-face-blur.svg)](https://www.npmjs.com/package/local-face-blur)
+[![npm](https://img.shields.io/npm/v/offline-face-detector.svg)](https://www.npmjs.com/package/offline-face-detector)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Find faces in the browser, then blur, pixelate or cover them. Detection runs on the user's device, so images are never uploaded.
@@ -19,7 +19,7 @@ Find faces in the browser, then blur, pixelate or cover them. Detection runs on 
 ## Install
 
 ```bash
-npm install local-face-blur
+npm install offline-face-detector
 ```
 
 ## Quick start
@@ -27,7 +27,7 @@ npm install local-face-blur
 Blur every face in a file the user picked:
 
 ```js
-import { blurFaces } from 'local-face-blur';
+import { blurFaces } from 'offline-face-detector';
 
 input.addEventListener('change', async () => {
   const { canvas, faces } = await blurFaces(input.files[0]);
@@ -44,7 +44,7 @@ input.addEventListener('change', async () => {
 ## Full control
 
 ```js
-import { createFaceDetector, hideFaces, drawFaceBoxes } from 'local-face-blur';
+import { createFaceDetector, hideFaces, drawFaceBoxes } from 'offline-face-detector';
 
 const detector = await createFaceDetector();          // load once, reuse
 const faces = detector.detect(img, { minScore: 0.55 });
@@ -80,7 +80,7 @@ frame();
 By default the engine loads from jsDelivr and the 230 KB model loads from Google's model storage. Detection still runs on the device either way. To load nothing from other servers, copy both into your public folder:
 
 ```bash
-npx local-face-blur-assets public/face
+npx offline-face-detector-assets public/face
 ```
 
 Then point the detector at them:

@@ -2,7 +2,7 @@
 // Copies the MediaPipe engine and downloads the BlazeFace model into a folder you serve,
 // so your app loads nothing from other servers.
 //
-//   npx local-face-blur-assets public/face
+//   npx offline-face-detector-assets public/face
 //
 // Then: createFaceDetector({ wasmPath: '/face/wasm', modelPath: '/face/blaze_face_short_range.tflite' })
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
@@ -13,7 +13,7 @@ const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_detector
 
 const out = resolve(process.argv[2] || 'public/face');
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
-  console.log('Usage: local-face-blur-assets [folder]   (default: public/face)');
+  console.log('Usage: offline-face-detector-assets [folder]   (default: public/face)');
   process.exit(0);
 }
 

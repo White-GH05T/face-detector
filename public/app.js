@@ -1,4 +1,4 @@
-// Local Face Detector website. It is built on the local-face-blur library in /lib.
+// Offline Face Detector website. It is built on the offline-face-detector library in /lib.
 // Everything here runs in the browser; nothing is sent anywhere.
 import { createFaceDetector, hideFaces, drawFaceBoxes, padFace } from '/lib/index.js';
 

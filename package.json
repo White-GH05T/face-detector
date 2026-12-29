@@ -1,5 +1,5 @@
 {
-  "name": "local-face-blur",
+  "name": "offline-face-detector",
   "version": "1.0.0",
   "description": "Find and blur, pixelate or cover faces in the browser. Runs on the user's device with MediaPipe BlazeFace: images are never uploaded.",
   "type": "module",
@@ -13,7 +13,7 @@
     }
   },
   "bin": {
-    "local-face-blur-assets": "bin/copy-assets.mjs"
+    "offline-face-detector-assets": "bin/copy-assets.mjs"
   },
   "files": [
     "lib",

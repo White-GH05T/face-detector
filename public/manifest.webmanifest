@@ -1,5 +1,5 @@
 {
-  "name": "Local Face Detector",
+  "name": "Offline Face Detector",
   "short_name": "Face Detector",
   "description": "Find and blur faces in photos, right in your browser.",
   "start_url": "/",
