@@ -1,10 +1,27 @@
 {
-  "name": "face-detector",
+  "name": "local-face-blur",
   "version": "1.0.0",
-  "private": true,
-  "description": "Find and blur faces in photos and on camera, entirely in the browser.",
+  "description": "Find and blur, pixelate or cover faces in the browser. Runs on the user's device with MediaPipe BlazeFace: images are never uploaded.",
   "type": "module",
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    }
+  },
+  "bin": {
+    "local-face-blur-assets": "bin/copy-assets.mjs"
+  },
+  "files": [
+    "lib",
+    "bin"
+  ],
+  "sideEffects": false,
   "scripts": {
+    "test": "node --test test/*.test.js",
     "build": "node scripts/build.mjs",
     "start": "npx serve dist"
   },
@@ -14,6 +31,28 @@
   "engines": {
     "node": ">=20"
   },
-  "license": "MIT",
-  "author": "Abdul Rahman M (https://www.abdrahman.in)"
+  "keywords": [
+    "face-detection",
+    "face-blur",
+    "blur-faces",
+    "privacy",
+    "anonymize",
+    "pixelate",
+    "mediapipe",
+    "blazeface",
+    "browser",
+    "webassembly",
+    "offline",
+    "canvas"
+  ],
+  "homepage": "https://face-detector.abdrahman.in",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/White-GH05T/face-detector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/White-GH05T/face-detector/issues"
+  },
+  "author": "Abdul Rahman M (https://www.abdrahman.in)",
+  "license": "MIT"
 }

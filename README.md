@@ -1,40 +1,129 @@
-# Local Face Detector
+# local-face-blur
 
-Find faces in a photo or on your camera, then blur, pixelate or cover them before you share. Everything runs in your browser: photos are never uploaded.
+[![tests](https://github.com/White-GH05T/face-detector/actions/workflows/test.yml/badge.svg)](https://github.com/White-GH05T/face-detector/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/local-face-blur.svg)](https://www.npmjs.com/package/local-face-blur)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Live:** [face-detector.abdrahman.in](https://face-detector.abdrahman.in)
+Find faces in the browser, then blur, pixelate or cover them. Detection runs on the user's device, so images are never uploaded.
 
-## Features
+**Live demo:** [face-detector.abdrahman.in](https://face-detector.abdrahman.in). It is built with this library.
 
-- **Photo or camera:** drop, choose or paste a photo, or use your webcam live.
-- **Hide faces:** blur, pixelate or cover them, and adjust the strength.
-- **Leave people out:** tap a face to skip it, for example to blur everyone except yourself.
-- **Sensitivity slider:** catch more faces, or skip doubtful ones.
-- **Group photos:** larger photos are also scanned in overlapping tiles, so smaller faces are found too.
-- **Clean saves:** saved images contain no EXIF data, so the GPS location and camera details are removed.
-- **Offline:** works with no connection after the first visit, and can be installed as an app.
+- One call to blur every face in a photo, or full control with a detector
+- Works with photos, canvases and live camera video
+- Finds smaller faces in group photos by also scanning overlapping tiles
+- Blur, pixelate or cover, with strength, padding and shape options
+- Leave chosen faces out, for example everyone except the user
+- TypeScript types included
+- Can run fully offline with no requests to other servers
 
-## How it stays local
+## Install
 
-- Face detection uses [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector) BlazeFace (short range), a 230 KB model. It runs on your device through WebAssembly, on the GPU when it can.
-- The engine and the model are served from this site. They are fetched once at build time, and the page loads nothing from any other server.
-- A strict `Content-Security-Policy` (`connect-src 'self'`) blocks connections to any other host, so the page can't send your photo anywhere, even by mistake.
-- No analytics, no cookies and no outside fonts.
+```bash
+npm install local-face-blur
+```
 
-It **detects** faces, but it does not **recognise** who they are.
+## Quick start
 
-## Run locally
+Blur every face in a file the user picked:
+
+```js
+import { blurFaces } from 'local-face-blur';
+
+input.addEventListener('change', async () => {
+  const { canvas, faces } = await blurFaces(input.files[0]);
+  document.body.append(canvas);
+  console.log(`${faces.length} faces hidden`);
+
+  // Saving from a canvas drops EXIF data, including GPS location
+  canvas.toBlob(blob => upload(blob), 'image/jpeg', 0.92);
+});
+```
+
+`blurFaces` options: `effect` (`'blur'`, `'pixelate'` or `'cover'`), `strength` (1 to 10), `minScore` (0 to 1), `color`, `padding`, `shape` (`'ellipse'` or `'rect'`).
+
+## Full control
+
+```js
+import { createFaceDetector, hideFaces, drawFaceBoxes } from 'local-face-blur';
+
+const detector = await createFaceDetector();          // load once, reuse
+const faces = detector.detect(img, { minScore: 0.55 });
+// [{ x, y, width, height, score, keypoints: [{ x, y }, ...] }]
+
+faces[0].skip = true;                                  // keep the first face visible
+ctx.drawImage(img, 0, 0);
+hideFaces(canvas, faces, { effect: 'pixelate', strength: 7 });
+```
+
+To draw focus-style boxes instead of hiding faces:
+
+```js
+drawFaceBoxes(canvas, faces, { color: '#FFD23F', numbers: true });
+```
+
+### Camera
+
+```js
+const detector = await createFaceDetector({ mode: 'video' });
+
+function frame() {
+  ctx.drawImage(video, 0, 0);
+  const faces = detector.detectVideoFrame(video);
+  hideFaces(canvas, faces, { effect: 'blur' });
+  requestAnimationFrame(frame);
+}
+frame();
+```
+
+## Fully local (self-host the engine and model)
+
+By default the engine loads from jsDelivr and the 230 KB model loads from Google's model storage. Detection still runs on the device either way. To load nothing from other servers, copy both into your public folder:
+
+```bash
+npx local-face-blur-assets public/face
+```
+
+Then point the detector at them:
+
+```js
+const detector = await createFaceDetector({
+  wasmPath: '/face/wasm',
+  modelPath: '/face/blaze_face_short_range.tflite',
+});
+```
+
+The demo site does exactly this, and uses a `Content-Security-Policy` with `connect-src 'self'` to prove it.
+
+## API
+
+| Export | What it does |
+| --- | --- |
+| `blurFaces(source, options?)` | Finds and hides faces in a File, Blob, image, canvas or ImageBitmap. Returns `{ canvas, faces }`. |
+| `createFaceDetector(options?)` | Loads the model. Options: `mode` (`'image'` or `'video'`), `wasmPath`, `modelPath`, `delegate` (`'GPU'` or `'CPU'`). |
+| `detector.detect(source, { minScore, tiles })` | Finds faces in an image. `tiles` (default `true`) helps find small faces in large photos. |
+| `detector.detectVideoFrame(video, { minScore, mirror, timestamp })` | Finds faces in the current video frame. |
+| `detector.close()` | Frees the model. |
+| `hideFaces(canvas, faces, options?)` | Blurs, pixelates or covers faces on a canvas. Skips faces with `skip: true`. |
+| `drawFaceBoxes(canvas, faces, options?)` | Draws corner brackets, keypoints and numbers. |
+| `mergeFaces`, `padFace`, `planTiles`, `mirrorFaces` | Helpers for building your own pipeline. |
+
+## Notes
+
+- It **detects** faces. It does not **recognise** who they are.
+- It works best on reasonably clear faces turned towards the camera. Very small or side-on faces can be missed, so let users check before they share.
+- It needs a browser with WebAssembly: current Chrome, Edge, Safari and Firefox.
+
+## The demo site
+
+The site in `public/` is built from this repo and deployed on Vercel.
 
 ```bash
 npm install
-npm run build
+npm run build      # outputs dist/
 npx serve dist
+npm test           # unit tests
 ```
-
-## Deploy
-
-This repo deploys to Vercel as is: `vercel.json` sets the build and the security headers.
 
 ## License
 
-MIT © Abdul Rahman M. BlazeFace and MediaPipe are © Google, Apache 2.0.
+MIT © [Abdul Rahman M](https://www.abdrahman.in). BlazeFace and MediaPipe are © Google, Apache 2.0.

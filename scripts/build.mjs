@@ -11,6 +11,14 @@ const PKG = 'node_modules/@mediapipe/tasks-vision';
 await rm(DIST, { recursive: true, force: true });
 await cp('public', DIST, { recursive: true });
 
+// Library: the site uses the same code that is published to npm.
+// Browsers can't resolve the bare '@mediapipe/tasks-vision' import, so point it at the served copy.
+await mkdir(join(DIST, 'lib'), { recursive: true });
+for (const f of ['index.js', 'geometry.js', 'effects.js']) {
+  const src = await readFile(join('lib', f), 'utf8');
+  await writeFile(join(DIST, 'lib', f), src.replace("from '@mediapipe/tasks-vision'", "from '/vendor/vision_bundle.mjs'"));
+}
+
 // Engine
 await mkdir(join(DIST, 'vendor/wasm'), { recursive: true });
 await cp(join(PKG, 'vision_bundle.mjs'), join(DIST, 'vendor/vision_bundle.mjs'));

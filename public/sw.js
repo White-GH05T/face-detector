@@ -3,6 +3,7 @@ const VERSION = 'v1';
 const CACHE = `face-detector-${VERSION}`;
 const FILES = [
   '/', '/index.html', '/style.css', '/app.js', '/icon.svg', '/manifest.webmanifest',
+  '/lib/index.js', '/lib/geometry.js', '/lib/effects.js',
   '/vendor/vision_bundle.mjs',
   '/vendor/wasm/vision_wasm_internal.js', '/vendor/wasm/vision_wasm_internal.wasm',
   '/vendor/wasm/vision_wasm_nosimd_internal.js', '/vendor/wasm/vision_wasm_nosimd_internal.wasm',
