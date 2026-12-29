@@ -1,4 +1,4 @@
-# local-face-blur
+# Offline-face-detector
 
 [![tests](https://github.com/White-GH05T/face-detector/actions/workflows/test.yml/badge.svg)](https://github.com/White-GH05T/face-detector/actions/workflows/test.yml)
 [![npm](https://img.shields.io/npm/v/local-face-blur.svg)](https://www.npmjs.com/package/local-face-blur)
