@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Face Detector</title>
+<meta name="description" content="Find faces in a photo or on your camera and blur them before you share. Runs entirely in your browser: nothing is uploaded.">
+<meta property="og:title" content="Local Face Detector">
+<meta property="og:description" content="Find and blur faces in photos, right in your browser. Nothing is uploaded.">
+<meta name="theme-color" content="#1A1D24">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="/"><span class="glyph" aria-hidden="true"></span>Local Face Detector</a>
+    <nav aria-label="Main">
+      <a href="#local">How it stays local</a>
+      <a href="https://github.com/White-GH05T/face-detector">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Find the faces. Blur them. Keep the photo on your device.</h1>
+      <p class="lede">Choose a photo or turn on your camera. Faces are found by a small model that runs in this page, so nothing is ever uploaded.</p>
+    </div>
+
+    <div class="studio">
+      <div class="modes" role="tablist" aria-label="Source">
+        <button role="tab" id="tabPhoto" aria-selected="true" aria-controls="stage">Photo</button>
+        <button role="tab" id="tabCamera" aria-selected="false" aria-controls="stage">Camera</button>
+      </div>
+
+      <div class="stage" id="stage" tabindex="-1">
+        <label class="drop" id="drop" for="file">
+          <span class="drop-title">Drop a photo here</span>
+          <span class="drop-sub">or choose one from your device</span>
+          <span class="btn primary" aria-hidden="true">Choose photo</span>
+          <input type="file" id="file" accept="image/*">
+        </label>
+        <canvas id="canvas" hidden aria-label="Photo with detected faces"></canvas>
+        <video id="video" playsinline muted hidden></video>
+        <p class="stage-msg" id="stageMsg" hidden></p>
+      </div>
+
+      <aside class="panel">
+        <div class="count" aria-live="polite">
+          <span class="count-num" id="countNum">–</span>
+          <span class="count-label" id="countLabel">Loading the face model…</span>
+        </div>
+
+        <fieldset class="effects">
+          <legend>What to do with faces</legend>
+          <label><input type="radio" name="effect" value="box" checked> Mark them</label>
+          <label><input type="radio" name="effect" value="blur"> Blur</label>
+          <label><input type="radio" name="effect" value="pixel"> Pixelate</label>
+          <label><input type="radio" name="effect" value="solid"> Cover</label>
+        </fieldset>
+
+        <div class="slider" id="strengthWrap" hidden>
+          <label for="strength">Strength</label>
+          <input type="range" id="strength" min="1" max="10" value="6">
+        </div>
+
+        <div class="slider">
+          <label for="minScore">Sensitivity</label>
+          <input type="range" id="minScore" min="30" max="90" value="55" step="5" aria-describedby="sensHelp">
+          <p class="help" id="sensHelp">Move left to catch more faces, right to skip doubtful ones.</p>
+        </div>
+
+        <p class="help" id="clickHelp" hidden>Tap a face to leave it out. Tap again to include it.</p>
+
+        <div class="actions">
+          <button class="btn primary" id="save" disabled>Save image</button>
+          <button class="btn ghost" id="another" hidden>Use another photo</button>
+        </div>
+        <p class="note" id="saveNote">Saved images contain no location or camera data.</p>
+
+        <ol class="faces" id="faces" aria-label="Detected faces"></ol>
+      </aside>
+    </div>
+
+    <section id="local">
+      <h2>How it stays local</h2>
+      <div class="facts">
+        <div>
+          <h3>The model ships with the page</h3>
+          <p>Face finding uses BlazeFace, a 230 KB model from Google's MediaPipe. It is served from this site and runs on your device through WebAssembly, using your graphics chip when it can.</p>
+        </div>
+        <div>
+          <h3>The page can't send your photo anywhere</h3>
+          <p>A Content-Security-Policy tells your browser to block every connection to any other server. There is no upload code, no analytics and no outside fonts. You can check this in your browser's network tab.</p>
+        </div>
+        <div>
+          <h3>It works offline</h3>
+          <p>After your first visit the page, the model and the engine are stored in your browser. Turn off Wi-Fi and it still works.</p>
+        </div>
+      </div>
+      <p class="limits">It finds faces, it does not recognise who they are. It works best on faces that are reasonably clear and facing the camera; very small or turned faces can be missed, so check the result before you share.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Built by <a href="https://www.abdrahman.in">Abdul Rahman M</a>. MIT licensed.</span>
+    <span><a href="https://github.com/White-GH05T/face-detector">Source on GitHub</a></span>
+  </footer>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
