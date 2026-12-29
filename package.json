@@ -45,7 +45,7 @@
     "offline",
     "canvas"
   ],
-  "homepage": "https://face-detector.abdrahman.in",
+  "homepage": "https://face-detector-sand.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/White-GH05T/face-detector.git"

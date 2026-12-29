@@ -6,7 +6,7 @@
 
 Find faces in the browser, then blur, pixelate or cover them. Detection runs on the user's device, so images are never uploaded.
 
-**Live demo:** [face-detector.abdrahman.in](https://face-detector.abdrahman.in). It is built with this library.
+**Live demo:** [face-detector-sand.vercel.app](https://face-detector-sand.vercel.app). It is built with this library.
 
 - One call to blur every face in a photo, or full control with a detector
 - Works with photos, canvases and live camera video
